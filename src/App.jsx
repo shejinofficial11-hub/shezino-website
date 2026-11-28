@@ -37,9 +37,9 @@ const COOKIE_NOTICE_KEY = "shezino_cookie_notice_ack_v1";
 
 const ROUTE_SEO = {
   "/": {
-    title: "SHEZINO — Product-First Technology & Engineering Company",
+    title: "SHEZINO — Build. Connect. Deliver.",
     description:
-      "SHEZINO is a product-first technology company in Chennai building custom web and mobile apps, enterprise software, and applied AI and IoT solutions.",
+      "Engineering custom software, web and mobile platforms, and intelligent AI & IoT products for businesses and institutions in India.",
   },
   "/about": {
     title: "About SHEZINO — Vision, Craft & Chennai Engineering Roots",
