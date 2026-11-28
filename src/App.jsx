@@ -10,6 +10,7 @@ import {
 } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 
 import Home from "./Home.jsx";
 import About from "./About.jsx";
@@ -349,6 +350,7 @@ export default function App() {
 
       <Footer />
       <CookieNotice />
+      <Analytics />
     </BrowserRouter>
   );
 }
