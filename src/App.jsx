@@ -35,6 +35,110 @@ const navItems = [
 
 const COOKIE_NOTICE_KEY = "shezino_cookie_notice_ack_v1";
 
+const ROUTE_SEO = {
+  "/": {
+    title: "SHEZINO — Product-First Technology & Engineering Company",
+    description:
+      "SHEZINO is a product-first technology company in Chennai building custom web and mobile apps, enterprise software, and applied AI and IoT solutions.",
+  },
+  "/about": {
+    title: "About SHEZINO — Vision, Craft & Chennai Engineering Roots",
+    description:
+      "Discover SHEZINO's story, engineering values, and MSME & StartupTN recognized product-first mission from Chennai, Tamil Nadu.",
+  },
+  "/services": {
+    title: "Engineering Services — Web, Mobile, AI & Custom Software | SHEZINO",
+    description:
+      "Partner with SHEZINO for custom web and mobile applications, enterprise automation, scalable architectures, and applied AI & IoT delivery.",
+  },
+  "/team": {
+    title: "Our Team — Builders, Engineers & Creators at SHEZINO",
+    description:
+      "Meet the product engineers, designers, and technology leaders driving innovation across SHEZINO Services and SHEZINO Labs.",
+  },
+  "/labs": {
+    title: "SHEZINO Labs — Connect, Acadex, Vitalis & Learnix",
+    description:
+      "Explore in-house digital platforms engineered inside SHEZINO Labs, including Connect, Acadex, Vitalis, and Learnix.",
+  },
+  "/opportunities": {
+    title: "Careers, Campus Workshops & Partnerships | SHEZINO",
+    description:
+      "Explore open engineering roles, internships, campus workshops, and institutional MoUs with SHEZINO in Chennai.",
+  },
+  "/contact": {
+    title: "Contact SHEZINO — Start a Project or Collaboration",
+    description:
+      "Connect with SHEZINO via team@shezino.in or +91 81220 70765 for technology services, Labs pilots, institutional partnerships, or careers.",
+  },
+  "/privacy": {
+    title: "Privacy & Cookie Policy | SHEZINO",
+    description:
+      "Read how SHEZINO collects, protects, and responsibly handles enquiries and personal contact information.",
+  },
+  "/terms": {
+    title: "Terms of Use | SHEZINO",
+    description:
+      "General terms governing the SHEZINO website, capability outlines, engineering engagements, and SHEZINO Labs pilot platforms.",
+  },
+};
+
+function RouteSeo() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+    const meta = ROUTE_SEO[cleanPath] || ROUTE_SEO["/"];
+    const origin =
+      typeof window !== "undefined" &&
+      window.location.hostname.endsWith("shezino.in")
+        ? "https://www.shezino.in"
+        : typeof window !== "undefined"
+          ? window.location.origin
+          : "https://www.shezino.in";
+    const canonicalUrl = `${origin}${cleanPath === "/" ? "/" : cleanPath}`;
+
+    document.title = meta.title;
+
+    const updateMeta = (selector, attrName, attrValue, content) => {
+      let tag = document.head.querySelector(selector);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attrName, attrValue);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute("content", content);
+    };
+
+    updateMeta('meta[name="description"]', "name", "description", meta.description);
+    updateMeta('meta[property="og:title"]', "property", "og:title", meta.title);
+    updateMeta(
+      'meta[property="og:description"]',
+      "property",
+      "og:description",
+      meta.description
+    );
+    updateMeta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
+    updateMeta('meta[name="twitter:title"]', "name", "twitter:title", meta.title);
+    updateMeta(
+      'meta[name="twitter:description"]',
+      "name",
+      "twitter:description",
+      meta.description
+    );
+
+    let canonicalTag = document.head.querySelector('link[rel="canonical"]');
+    if (!canonicalTag) {
+      canonicalTag = document.createElement("link");
+      canonicalTag.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalTag);
+    }
+    canonicalTag.setAttribute("href", canonicalUrl);
+  }, [pathname]);
+
+  return null;
+}
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
@@ -224,6 +328,7 @@ function Navbar() {
 export default function App() {
   return (
     <BrowserRouter>
+      <RouteSeo />
       <ScrollToTop />
       <Navbar />
 

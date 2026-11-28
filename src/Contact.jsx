@@ -22,7 +22,7 @@ import {
 import contactAvatarImg from "./assets/images/contact_youth_builder_v2_1794945541786.jpg";
 import "./Contact.css";
 
-const CONTACT_EMAIL = "teamshezino@gmail.com";
+const CONTACT_EMAIL = "team@shezino.in";
 const CONTACT_PHONE = "+91 81220 70765";
 const WHATSAPP_URL = "https://wa.me/918122070765";
 

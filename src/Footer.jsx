@@ -98,8 +98,8 @@ export default function Footer() {
               <ul className="sz-footer-contact-list">
                 <li>
                   <Mail size={15} aria-hidden="true" />
-                  <a href="mailto:teamshezino@gmail.com">
-                    teamshezino@gmail.com
+                  <a href="mailto:team@shezino.in">
+                    team@shezino.in
                   </a>
                 </li>
                 <li>

@@ -71,7 +71,7 @@ export default function Terms() {
               These terms are governed by the laws of India, with jurisdiction
               in Chennai, Tamil Nadu. For formal agreements, MoUs, or legal
               notices, please contact{" "}
-              <a href="mailto:teamshezino@gmail.com">teamshezino@gmail.com</a>.
+              <a href="mailto:team@shezino.in">team@shezino.in</a>.
             </p>
           </article>
 

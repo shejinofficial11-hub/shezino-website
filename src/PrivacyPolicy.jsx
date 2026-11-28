@@ -72,7 +72,7 @@ export default function PrivacyPolicy() {
               you may request access to, correction of, or permanent deletion of
               any contact details or resume previously shared with SHEZINO by
               writing to{" "}
-              <a href="mailto:teamshezino@gmail.com">teamshezino@gmail.com</a>{" "}
+              <a href="mailto:team@shezino.in">team@shezino.in</a>{" "}
               or calling <a href="tel:+918122070765">+91 81220 70765</a>.
             </p>
           </article>

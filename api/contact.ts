@@ -22,7 +22,7 @@ type VercelResponse = ServerResponse & {
   json: (data: unknown) => VercelResponse;
 };
 
-const DEFAULT_RECIPIENT = "teamshezino@gmail.com";
+const DEFAULT_RECIPIENT = "team@shezino.in";
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 const ALLOWED_MIME_EXTENSIONS: Record<string, string> = {
   "application/pdf": ".pdf",
@@ -219,7 +219,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       sendJson(res, 503, {
         ok: false,
         error:
-          "Email delivery is currently unavailable. Please write directly to teamshezino@gmail.com.",
+          "Email delivery is currently unavailable. Please write directly to team@shezino.in.",
       });
       return;
     }
@@ -233,8 +233,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const recipient =
       normalizeSecret(process.env.CONTACT_RECIPIENT_EMAIL) ||
-      mailConfig.senderAddress ||
-      DEFAULT_RECIPIENT;
+      DEFAULT_RECIPIENT ||
+      mailConfig.senderAddress;
 
     const safeSubjectType = stripHeaderBreaks(enquiryType || category);
     const safeSenderName = stripHeaderBreaks(name);
@@ -321,7 +321,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       sendJson(res, 502, {
         ok: false,
         error:
-          "Unable to send your enquiry right now. Please write directly to teamshezino@gmail.com.",
+          "Unable to send your enquiry right now. Please write directly to team@shezino.in.",
       });
       return;
     }

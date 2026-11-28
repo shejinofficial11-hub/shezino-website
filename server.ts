@@ -13,7 +13,7 @@ const DATA_DIR = path.resolve(ROOT_DIR, "data");
 const UPLOADS_DIR = path.resolve(DATA_DIR, "uploads");
 const ENQUIRIES_FILE = path.resolve(DATA_DIR, "enquiries.json");
 
-const DEFAULT_RECIPIENT = "teamshezino@gmail.com";
+const DEFAULT_RECIPIENT = "team@shezino.in";
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 const ALLOWED_MIME_EXTENSIONS: Record<string, string> = {
   "application/pdf": ".pdf",
@@ -171,8 +171,8 @@ async function sendEnquiryEmail(
 
   const recipient =
     normalizeSecret(process.env.CONTACT_RECIPIENT_EMAIL) ||
-    mailConfig.senderAddress ||
-    DEFAULT_RECIPIENT;
+    DEFAULT_RECIPIENT ||
+    mailConfig.senderAddress;
 
   const safeSubjectType = stripHeaderBreaks(record.enquiryType || record.category);
   const safeSenderName = stripHeaderBreaks(record.name);
