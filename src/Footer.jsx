@@ -6,15 +6,15 @@ import "./Footer.css";
 const SOCIAL_LINKS = [
   {
     name: "YouTube",
-    url: "https://youtube.com/@shezino-07?si=QzpqRrmd-11mUoyu",
+    url: "https://www.youtube.com/@shezino-07",
   },
   {
     name: "Instagram",
-    url: "https://www.instagram.com/shezinohq?exln=MWZhYXU0cnpxYjN1ZA==",
+    url: "https://www.instagram.com/shezinohq/",
   },
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/company/shezinohq/home/?viewAsMember=true",
+    url: "https://www.linkedin.com/company/shezinohq/",
   },
 ];
 

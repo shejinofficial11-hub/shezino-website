@@ -21,6 +21,10 @@ import Contact from "./Contact.jsx";
 import PrivacyPolicy from "./PrivacyPolicy.jsx";
 import Terms from "./Terms.jsx";
 import Footer from "./Footer.jsx";
+import {
+  BrandPreloader,
+  RouteProgressBar,
+} from "./components/BrandPreloader.jsx";
 
 import "./App.css";
 
@@ -328,6 +332,8 @@ function Navbar() {
 export default function App() {
   return (
     <BrowserRouter>
+      <BrandPreloader />
+      <RouteProgressBar />
       <RouteSeo />
       <ScrollToTop />
       <Navbar />

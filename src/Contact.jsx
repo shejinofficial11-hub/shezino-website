@@ -30,17 +30,17 @@ const SOCIAL_LINKS = [
   {
     name: "Instagram",
     handle: "@shezinohq",
-    url: "https://www.instagram.com/shezinohq?exln=MWZhYXU0cnpxYjN1ZA==",
+    url: "https://www.instagram.com/shezinohq/",
   },
   {
     name: "LinkedIn",
     handle: "SHEZINO",
-    url: "https://www.linkedin.com/company/shezinohq/home/?viewAsMember=true",
+    url: "https://www.linkedin.com/company/shezinohq/",
   },
   {
     name: "YouTube",
     handle: "@shezino-07",
-    url: "https://youtube.com/@shezino-07?si=QzpqRrmd-11mUoyu",
+    url: "https://www.youtube.com/@shezino-07",
   },
 ];
 
